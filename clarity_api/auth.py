@@ -78,10 +78,9 @@ def get_client(
                 "OIDC delegation failed for Clarity",
                 extra={
                     "error_type": type(e).__name__,
-                    "error_message": type(e).__name__,
                 },
             )
-            raise RuntimeError(f"Token exchange failed: {type(e).__name__}") from e
+            raise RuntimeError("Token exchange failed") from e
 
     # --- Path 2: Fixed Credentials (CLARITY_TOKEN) ---
     logger.info("Using fixed credentials for Clarity API")
@@ -89,7 +88,6 @@ def get_client(
         return Api(url=instance, token=token, tls_profile=profile)
     except (AuthError, UnauthorizedError) as e:
         raise RuntimeError(
-            f"AUTHENTICATION ERROR: The Clarity credentials provided are not valid for '{instance}'. "
-            f"Please check your CLARITY_TOKEN and CLARITY_URL environment variables. "
-            f"Error details: {type(e).__name__}"
+            "AUTHENTICATION ERROR: The Clarity credentials provided are not valid. "
+            "Check the runtime CLARITY_TOKEN and CLARITY_URL configuration."
         ) from e

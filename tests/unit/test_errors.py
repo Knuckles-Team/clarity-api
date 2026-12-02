@@ -19,6 +19,8 @@ from clarity_api.exceptions import (
     UnauthorizedError,
 )
 
+from .fixtures import TEST_TOKEN
+
 
 def _response_with_status(status_code: int) -> Response:
     resp = Response()
@@ -43,7 +45,7 @@ def test_concept_cla_004_credential_validation_errors(status_code, expected_exc)
         return_value=_response_with_status(status_code),
     ):
         with pytest.raises(expected_exc):
-            Api(url="https://www.clarity.ms", token="mock_token")
+            Api(url="https://www.clarity.ms", token=TEST_TOKEN)
 
 
 @pytest.mark.concept("CY-OS.governance.rest-base-client-owns")
@@ -57,7 +59,7 @@ def test_concept_cla_004_missing_token_raises():
 def test_concept_cla_004_missing_url_raises():
     """CLA-004: omitting the URL fails fast with MissingParameterError."""
     with pytest.raises(MissingParameterError):
-        Api(url=None, token="mock_token")
+        Api(url=None, token=TEST_TOKEN)
 
 
 @pytest.mark.concept("CY-OS.governance.input-validation-parameter-modeling")

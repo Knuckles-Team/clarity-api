@@ -9,6 +9,8 @@ from clarity_api.api_client import Api
 from clarity_api.mcp.mcp_insights import _serialize
 from clarity_api.services import InsightsService
 
+from .fixtures import TEST_TOKEN
+
 
 async def _noop_ingest(_response, _params) -> None:
     return None
@@ -23,7 +25,7 @@ def isolate_native_ingest(monkeypatch):
 @pytest.fixture
 def service() -> InsightsService:
     """An ``InsightsService`` wired to a mocked client and the real serializer."""
-    client = Api(url="https://www.clarity.ms", token="mock_token")
+    client = Api(url="https://www.clarity.ms", token=TEST_TOKEN)
     return InsightsService(client=client, serializer=_serialize)
 
 

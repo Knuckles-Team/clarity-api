@@ -8,11 +8,13 @@ import pytest
 
 from clarity_api.api_client import Api
 
+from .fixtures import TEST_TOKEN
+
 
 @pytest.fixture
 def client() -> Api:
     """A credential-validated Clarity ``Api`` client (HTTP mocked via conftest)."""
-    return Api(url="https://www.clarity.ms", token="mock_token")
+    return Api(url="https://www.clarity.ms", token=TEST_TOKEN)
 
 
 @pytest.mark.concept("CY-OS.governance.rest-base-client-owns")

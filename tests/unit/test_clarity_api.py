@@ -5,6 +5,8 @@ Covers ``CONCEPT:CY-OS.governance.data-export-live-insights`` (Data Export / Liv
 
 import pytest
 
+from .fixtures import TEST_TOKEN
+
 
 @pytest.mark.concept("CY-OS.governance.data-export-live-insights")
 def test_concept_cla_001_package_exposes_api():
@@ -20,7 +22,7 @@ def test_concept_cla_001_get_data_export_via_public_api():
     """CLA-001: the public ``Api`` performs a data export end to end."""
     import clarity_api
 
-    client = clarity_api.Api(url="https://www.clarity.ms", token="mock_token")
+    client = clarity_api.Api(url="https://www.clarity.ms", token=TEST_TOKEN)
     response = client.get_data_export(number_of_days=3, dimension_1="OS")
     assert response.status_code == 200
     assert "data" in response.json()
