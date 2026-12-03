@@ -45,6 +45,7 @@ Connect via the `mcp-client` skill against the **`clarity-api`** MCP server.
 | Tool | Purpose |
 |------|---------|
 | `clarity_get_data_export` | Read the live-insights export for a 1-3 day window with up to three dimension breakdowns. |
+| `clarity_get_url_click_metrics` | Read rage-click and dead-click counts for each URL (`click_metrics_by_url`). |
 
 ### Key parameters
 - `number_of_days` — `1`, `2`, or `3` (the trailing window; required for a useful call).

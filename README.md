@@ -100,6 +100,7 @@ _Auto-generated — do not edit (synced by the `mcp-readme-table` pre-commit hoo
 | MCP Tool | Toggle Env Var | Description |
 |----------|----------------|-------------|
 | `clarity_get_data_export` | `INSIGHTSTOOL` | Retrieve Microsoft Clarity dashboard data insights for a project. |
+| `clarity_get_url_click_metrics` | `INSIGHTSTOOL` | Read rage-click and dead-click counts for each URL. |
 | `clarity_ingest_insights` | `INSIGHTSTOOL` | Ingest a Clarity export into the knowledge graph. |
 
 #### Verbose 1:1 API-mapped tools (`MCP_TOOL_MODE=verbose` or `both`)

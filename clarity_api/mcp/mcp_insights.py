@@ -12,6 +12,7 @@ from fastmcp.dependencies import Depends
 from pydantic import Field
 
 from clarity_api.auth import get_client
+from clarity_api.services.insights_service import with_click_metrics
 
 
 def _serialize(response: Any) -> Any:
@@ -26,6 +27,26 @@ def _serialize(response: Any) -> Any:
 
 
 def register_insights_tools(mcp: FastMCP):
+    @mcp.tool(tags={"data-export"}, annotations={"readOnlyHint": True})
+    async def clarity_get_url_click_metrics(
+        number_of_days: int = Field(
+            default=1, description="Trailing window in days: 1, 2 or 3."
+        ),
+        client=Depends(get_client),
+        ctx: Context | None = Field(
+            default=None, description="MCP context for progress reporting"
+        ),
+    ) -> Any:
+        """Read rage-click and dead-click counts for each URL.
+
+        Exports the URL dimension and returns one ``rageClickCount`` and
+        ``deadClickCount`` row per URL next to the raw export.
+        """
+        if ctx:
+            await ctx.info("Reading rage-click and dead-click metrics by URL...")
+        response = client.get_data_export(number_of_days=number_of_days, dimension_1="URL")
+        return with_click_metrics(_serialize(response), ["URL"])
+
     @mcp.tool(tags={"data-export"})
     async def clarity_ingest_insights(
         number_of_days: int | None = Field(

@@ -31,6 +31,18 @@ CONTRACTS = (
         "Read live insights for a window and break them down by up to three dimensions.",
     ),
     ToolUseContract(
+        "report-click-friction-by-url",
+        (
+            ToolStep(
+                "clarity_get_url_click_metrics",
+                params=("number_of_days",),
+                result=("click_metrics_by_url",),
+                refusals=(_DENIED, _BAD_ARGUMENT),
+            ),
+        ),
+        "Read rage-click and dead-click counts for each URL.",
+    ),
+    ToolUseContract(
         "capture-insights-to-graph",
         (
             ToolStep(
@@ -65,6 +77,12 @@ LINKS = (
         skills=("clarity-behavioral-insights",),
     ),
     SurfaceLink(
+        "report-click-friction-by-url",
+        tools=("clarity_get_url_click_metrics",),
+        prompts=("clarity-operator", "clarity-behavior-analyst"),
+        skills=("clarity-behavioral-insights",),
+    ),
+    SurfaceLink(
         "capture-insights-to-graph",
         tools=("clarity_get_data_export", "clarity_ingest_insights"),
         prompts=(
@@ -76,7 +94,11 @@ LINKS = (
     ),
     SurfaceLink(
         "clarity-api-operations",
-        tools=("clarity_get_data_export", "clarity_ingest_insights"),
+        tools=(
+            "clarity_get_data_export",
+            "clarity_get_url_click_metrics",
+            "clarity_ingest_insights",
+        ),
         skills=("clarity-api-operations",),
     ),
 )
@@ -93,7 +115,11 @@ LOCATIONS = (
 ROLES = (
     BusinessRole(
         "behavior-analyst",
-        tasks=("report-behavior-by-dimension", "capture-insights-to-graph"),
+        tasks=(
+            "report-behavior-by-dimension",
+            "report-click-friction-by-url",
+            "capture-insights-to-graph",
+        ),
     ),
     BusinessRole("data-steward", tasks=("capture-insights-to-graph",)),
 )

@@ -12,6 +12,7 @@
     "kind": "operator",
     "tools": [
       "clarity_get_data_export",
+      "clarity_get_url_click_metrics",
       "clarity_ingest_insights"
     ],
     "skills": [

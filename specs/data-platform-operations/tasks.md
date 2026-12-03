@@ -4,4 +4,4 @@ Governing spec: [spec.md](spec.md). Design: [plan.md](plan.md). Rows: [requireme
 
 Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is producer first.
 
-- [ ] T001 [US1] CONN-CLARITY-API-DATA-PLATFORM-OPERATIONS-R001 Rage-click and dead-click metrics.
+- [x] T001 [US1] CONN-CLARITY-API-DATA-PLATFORM-OPERATIONS-R001 Rage-click and dead-click metrics.
