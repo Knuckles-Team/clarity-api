@@ -63,6 +63,7 @@ class ClarityApiBase:
 
         self.tls_profile = tls_profile or resolve_tls_profile("clarity")
         self._session = self.tls_profile.configure_requests_session(requests.Session())
+        self._session.timeout = 30  # Default timeout to prevent indefinite hangs
         self.url = url.rstrip("/")
         self.headers: dict | None = None
         self.debug = debug
@@ -70,6 +71,11 @@ class ClarityApiBase:
         if token:
             self.headers = {
                 "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+            }
+            # Store sanitized version for logging (prevents secret exposure).
+            self._headers_safe = {
+                "Authorization": "Bearer [REDACTED]",
                 "Content-Type": "application/json",
             }
         else:

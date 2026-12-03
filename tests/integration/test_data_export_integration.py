@@ -13,11 +13,13 @@ import pytest
 from clarity_api.auth import get_client
 from clarity_api.mcp.mcp_insights import _serialize
 
+from ..unit.fixtures import TEST_TOKEN
+
 
 @pytest.fixture
 def export_client():
     """A configured Clarity client built through the auth factory."""
-    return get_client(instance="https://www.clarity.ms", token="mock_token")
+    return get_client(instance="https://www.clarity.ms", token=TEST_TOKEN)
 
 
 @pytest.mark.concept("CY-OS.governance.data-export-live-insights")
