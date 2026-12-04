@@ -9,7 +9,7 @@ description = "Microsoft Clarity API + MCP Server + A2A Server"
 readme = "README.md"
 classifiers = [ "Development Status :: 5 - Production/Stable", "License :: Public Domain", "Environment :: Console", "Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3",]
 requires-python = ">=3.12, <3.15"
-dependencies = [ "scion-sdk[mcp]>=0.14.1,<0.15", "requests>=2.34.2", "python-dotenv>=1.2.4", "pydantic[email]>=2.14.1", "urllib3>=2.8.0",]
+dependencies = [ "scion-sdk[mcp]>=0.14.1,<0.15", "requests>=2.34.2", "python-dotenv>=1.2.4", "pydantic[email]>=2.14.4", "urllib3>=2.8.0",]
 [[project.authors]]
 name = "Repository Maintainers"
 email = "maintainers@knuckles.team"
@@ -19,7 +19,7 @@ text = "MIT"
 
 [project.optional-dependencies]
 test = [
-    "pytest-xdist>=3.8.0", "pytest>=9.1.1", "pytest-asyncio>=1.4.0", "pytest-cov>=7.1.0",]
+    "pytest-xdist>=3.8.0", "pytest>=9.2.0", "pytest-asyncio>=1.5.0", "pytest-cov>=7.1.0",]
 
 [project.scripts]
 clarity-mcp = "scion_sdk.cli:serve"
