@@ -16,10 +16,10 @@ def test_concept_cla_003_input_model():
     dimension2 = "Country"
     dimension_3 = "channel"
     input_model = InputModel(
-        number_of_days=num_of_days,  # type: ignore
-        dimension_1=dimension1,  # type: ignore
-        dimension_2=dimension2,  # type: ignore
-        dimension_3=dimension_3,  # type: ignore
+        number_of_days=num_of_days,
+        dimension_1=dimension1,
+        dimension_2=dimension2,
+        dimension_3=dimension_3,
     )
     assert input_model.numOfDays == num_of_days
     assert input_model.dimension1 == dimension1
@@ -45,9 +45,9 @@ def test_concept_cla_003_input_model():
 )
 def test_concept_cla_003_dimension_normalization(raw, expected):
     """CLA-003: dimension aliases are normalized to their canonical casing."""
-    model = InputModel(number_of_days=1, dimension_1=raw)  # type: ignore[call-arg]
+    model = InputModel(number_of_days=1, dimension_1=raw)
     assert model.dimension1 == expected
-    assert model.api_parameters["dimension1"] == expected  # type: ignore[index]
+    assert model.api_parameters["dimension1"] == expected
 
 
 @pytest.mark.concept("CY-OS.governance.input-validation-parameter-modeling")
@@ -73,8 +73,8 @@ def test_response_model():
             ],
         }
     ]
-    response = Response(data=data)  # type: ignore
-    assert response.data[0].information[0].model_dump() == data[0]["information"][0]  # type: ignore
+    response = Response(data=data)
+    assert response.data[0].information[0].model_dump() == data[0]["information"][0]
 
 
 @pytest.mark.concept("CY-OS.governance.input-validation-parameter-modeling")

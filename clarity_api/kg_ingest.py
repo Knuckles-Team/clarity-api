@@ -230,7 +230,7 @@ def _project_label(project: str | None = None) -> str:
 
         host = urlparse(setting("CLARITY_URL", "https://www.clarity.ms")).netloc
         return host or "default"
-    except Exception:  # noqa: BLE001
+    except Exception:
         return "default"
 
 

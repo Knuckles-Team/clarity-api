@@ -287,6 +287,7 @@ test = [
     { name = "pytest-asyncio" },
     { name = "pytest-cov" },
     { name = "pytest-xdist" },
+    { name = "rdflib" },
 ]
 
 [package.dev-dependencies]
@@ -302,6 +303,7 @@ requires-dist = [
     { name = "pytest-cov", marker = "extra == 'test'", specifier = ">=7.1.0" },
     { name = "pytest-xdist", marker = "extra == 'test'", specifier = ">=3.8.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "rdflib", marker = "extra == 'test'", specifier = ">=7.6.0" },
     { name = "requests", specifier = ">=2.34.2" },
     { name = "scion-sdk", extras = ["mcp"], specifier = ">=0.14.1,<0.15" },
     { name = "urllib3", specifier = ">=2.8.0" },

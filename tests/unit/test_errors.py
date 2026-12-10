@@ -67,11 +67,11 @@ def test_concept_cla_004_missing_url_raises():
 def test_concept_cla_003_invalid_days_rejected(bad_days):
     """CLA-003: a non-integer day count is rejected during validation."""
     with pytest.raises(ValidationError):
-        InputModel(number_of_days=bad_days)  # type: ignore[call-arg]
+        InputModel(number_of_days=bad_days)
 
 
 @pytest.mark.concept("CY-OS.governance.input-validation-parameter-modeling")
 def test_concept_cla_003_invalid_dimension_rejected():
     """CLA-003: an unknown dimension value raises a validation error."""
     with pytest.raises(ValidationError):
-        InputModel(number_of_days=1, dimension_1="NotARealDimension")  # type: ignore[call-arg]
+        InputModel(number_of_days=1, dimension_1="NotARealDimension")
