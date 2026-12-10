@@ -1,5 +1,7 @@
 # CONN-CLARITY-API-CONNECTOR-IDENTITY — The connector is filed under its fleet name
 
+Part: conn.business.clarity-api — clarity-api
+
 Owner: clarity-api. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `PIPE-GATES-R010`.
 
 ## Purpose and user stories
