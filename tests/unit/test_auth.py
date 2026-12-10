@@ -3,23 +3,9 @@
 Covers ``CONCEPT:CY-OS.identity.credential-auth-factory-supports`` (Credential & Auth Factory).
 """
 
-import importlib.util
-
 import pytest
 
 from .fixtures import TEST_TOKEN
-
-# get_client uses scion_sdk.auth.delegation for OIDC token exchange.
-try:
-    _HAS_DELEGATED_AUTH = (
-        importlib.util.find_spec("scion_sdk.auth.delegation") is not None
-    )
-except ModuleNotFoundError:
-    _HAS_DELEGATED_AUTH = False
-pytestmark = pytest.mark.skipif(
-    not _HAS_DELEGATED_AUTH,
-    reason="scion-sdk (scion_sdk.auth.delegation) not installed",
-)
 
 
 @pytest.fixture

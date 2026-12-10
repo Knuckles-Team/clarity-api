@@ -12,8 +12,10 @@ from typing import Any, Protocol
 
 import requests
 
-
-_CLICK_METRICS = {"rageclickcount": "rageClickCount", "deadclickcount": "deadClickCount"}
+_CLICK_METRICS = {
+    "rageclickcount": "rageClickCount",
+    "deadclickcount": "deadClickCount",
+}
 
 
 def _count(value: Any) -> int:

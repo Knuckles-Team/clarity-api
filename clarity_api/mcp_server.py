@@ -16,7 +16,7 @@ warnings.filterwarnings("ignore", message=".*urllib3.*or chardet.*")
 warnings.filterwarnings("ignore", message=".*urllib3.*or charset_normalizer.*")
 
 
-from clarity_api.mcp import register_insights_tools  # noqa: F401
+from clarity_api.mcp import register_insights_tools
 
 # SDK discovery registers the register_<tag>_tools functions bound in this module.
 __all__ = ["register_insights_tools"]
