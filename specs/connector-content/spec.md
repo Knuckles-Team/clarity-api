@@ -1,5 +1,7 @@
 # CONN-CLARITY-API-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.business.clarity-api — clarity-api
+
 Owner: clarity-api. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories

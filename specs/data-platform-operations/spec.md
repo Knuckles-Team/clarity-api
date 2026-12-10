@@ -1,5 +1,7 @@
 # CONN-CLARITY-API-DATA-PLATFORM-OPERATIONS — Operations the data-platform vocabulary needs
 
+Part: conn.business.clarity-api — clarity-api
+
 Owner: clarity-api. Cross-repo IDs: `MEDULLA-DATAPLAT-VOCAB-R009`.
 
 ## Purpose and user stories
