@@ -6,3 +6,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 
 - [x] T001 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R001 Default content.
 - [x] T002 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R002 Declare access contracts for the competency reads of clarity-api.
+- [x] T003 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R003 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
