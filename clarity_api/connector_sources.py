@@ -11,7 +11,7 @@ SOURCES = (
     source_meta(
         tool="clarity_get_data_export",
         source_id="clarity-insights",
-        record_type="BehaviorInsight",
+        record_type="clarity-insight",
         id_field="metricName",
         edges=[
             {

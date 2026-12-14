@@ -7,6 +7,7 @@ submitted, so a test reads the emitted key nodes and relationships.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Mapping
 from types import SimpleNamespace
 from typing import Any
@@ -65,13 +66,10 @@ def nest(path: str, records: list[dict[str, Any]]) -> Any:
     return result
 
 
-async def emit(
+async def _emit(
     package: str, source_id: str, records: list[dict[str, Any]]
 ) -> tuple[SourceSyncReport, list[Any]]:
-    """Sync ``records`` through the declared source ``source_id``.
-
-    Returns the run report and every change set the runner submitted.
-    """
+    """Sync ``records`` through the declared source ``source_id`` (the async form)."""
     declaration = load_declaration(package)
     spec = declaration.source(source_id)
     assert spec is not None, f"{package} declares no source {source_id}"
@@ -93,6 +91,13 @@ async def emit(
     return report, ingest.changes
 
 
+def emit(
+    package: str, source_id: str, records: list[dict[str, Any]]
+) -> tuple[SourceSyncReport, list[Any]]:
+    """Sync ``records`` through the declared source; the run report and the change sets."""
+    return asyncio.run(_emit(package, source_id, records))
+
+
 def link_edges(changes: list[Any]) -> set[tuple[str, str, str]]:
     """Every ``(record id, relationship, key node id)`` of the link-key edges."""
     return {
@@ -111,3 +116,20 @@ def key_nodes(changes: list[Any]) -> dict[str, dict[str, Any]]:
         for entity in batch.entities
         if entity.node_type == "LinkKey"
     }
+
+
+def served_declaration(package: str) -> Any:
+    """The declaration read back from the served ``connector://resources`` resource."""
+    import json
+
+    from fastmcp import Client
+    from scion_sdk.connector import build_server
+    from scion_sdk.manifest.sources import IngestSourceDeclaration
+
+    async def read() -> Any:
+        server = build_server(package, command_args=[])[1]
+        async with Client(server) as client:
+            contents = await client.read_resource("connector://resources")
+        return json.loads(contents[0].text)
+
+    return IngestSourceDeclaration.model_validate(asyncio.run(read()))

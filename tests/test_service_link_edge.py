@@ -7,7 +7,7 @@ from scion_sdk.ingest.live_declaration import load_declaration
 from scion_sdk.links import declaration_problem, get_contract, normalize_key
 
 from clarity_api.services.insights_service import with_service
-from tests.link_support import emit, key_nodes, link_edges
+from tests.link_support import emit, key_nodes, link_edges, served_declaration
 
 PACKAGE = "clarity_api"
 SOURCE = "clarity-insights"
@@ -42,10 +42,11 @@ def test_the_source_declares_a_reference_edge_of_the_contract() -> None:
 # spec: CONN-CLARITY-API-CONNECTOR-CONTENT-R004
 @pytest.mark.spec("CONN-CLARITY-API-CONNECTOR-CONTENT-R004")
 @pytest.mark.parametrize(
-    "raw", ["Billing Service", "billing-service", " BILLING_SERVICE ", "billing.service"]
+    "raw",
+    ["Billing Service", "billing-service", " BILLING_SERVICE ", "billing.service"],
 )
-async def test_the_emitted_key_is_the_contracts_own_key(raw: str) -> None:
-    report, changes = await emit(PACKAGE, SOURCE, [_metric("Traffic", raw)])
+def test_the_emitted_key_is_the_contracts_own_key(raw: str) -> None:
+    report, changes = emit(PACKAGE, SOURCE, [_metric("Traffic", raw)])
     key = normalize_key(get_contract(CONTRACT), raw)
     assert key == "service:billing-service"
     node_id = f"linkkey:{CONTRACT}:{key}"
@@ -56,8 +57,8 @@ async def test_the_emitted_key_is_the_contracts_own_key(raw: str) -> None:
 
 # spec: CONN-CLARITY-API-CONNECTOR-CONTENT-R004
 @pytest.mark.spec("CONN-CLARITY-API-CONNECTOR-CONTENT-R004")
-async def test_an_unusable_key_refuses_one_edge_and_not_the_run() -> None:
-    report, changes = await emit(
+def test_an_unusable_key_refuses_one_edge_and_not_the_run() -> None:
+    report, changes = emit(
         PACKAGE,
         SOURCE,
         [_metric("Traffic", "!!!"), _metric("EngagementTime", "Billing Service")],
@@ -80,3 +81,17 @@ def test_the_export_names_the_configured_service() -> None:
         "status_code": 500,
         "data": None,
     }
+
+
+# spec: CONN-CLARITY-API-CONNECTOR-CONTENT-R004
+@pytest.mark.spec("CONN-CLARITY-API-CONNECTOR-CONTENT-R004")
+def test_the_served_resources_declare_the_edge() -> None:
+    """The declaration read back from connector://resources keeps the edge."""
+    spec = served_declaration(PACKAGE).source(SOURCE)
+    assert spec is not None
+    (edge,) = spec.edges
+    assert (edge.contract, edge.role, edge.relationship) == (
+        CONTRACT,
+        "reference",
+        "observesService",
+    )
