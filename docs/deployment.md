@@ -95,6 +95,7 @@ shell tooling and the Starship prompt.
 |----------|-------------|
 | `CLARITY_URL` | Base URL of the Clarity instance |
 | `CLARITY_TOKEN` | Bearer API token |
+| `CLARITY_SERVICE` | Name of the service the project observes; set on every exported metric so it links to that service |
 | `TLS_PROFILE` / `TLS_PROFILE_REF` | AgentConfig private-CA/mTLS profile; verification remains mandatory |
 | `HOST` / `PORT` / `TRANSPORT` | MCP server bind + transport |
 | `INSIGHTSTOOL` | Toggle the insights tool domain |

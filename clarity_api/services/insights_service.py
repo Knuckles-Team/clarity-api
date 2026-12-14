@@ -11,6 +11,7 @@ application-service boundary.
 from typing import Any, Protocol
 
 import requests
+from scion_sdk.config import setting
 
 _CLICK_METRICS = {
     "rageclickcount": "rageClickCount",
@@ -59,6 +60,25 @@ def with_click_metrics(serialized: Any, dimensions: list[Any]) -> Any:
     }
 
 
+def with_service(serialized: Any, service: str | None) -> Any:
+    """Name the service each metric of a serialized export observes.
+
+    The export carries no service name, so the connector's configured service is
+    set as ``service`` on every metric. The link contract normalizes it. With no
+    service configured the export is returned unchanged.
+    """
+    metrics = serialized.get("data") if isinstance(serialized, dict) else None
+    if not service or not isinstance(metrics, list):
+        return serialized
+    return {
+        **serialized,
+        "data": [
+            {**metric, "service": service} if isinstance(metric, dict) else metric
+            for metric in metrics
+        ],
+    }
+
+
 class DataExportClient(Protocol):
     """Structural type for the only client capability this service needs.
 
@@ -98,9 +118,12 @@ class InsightsService:
         clean = {k: v for k, v in kwargs.items() if v is not None}
         response = self._client.get_data_export(**clean)
         await self._ingest(response, clean)
-        return with_click_metrics(
-            self._serialize(response),
-            [clean.get(f"dimension_{n}") for n in (1, 2, 3)],
+        return with_service(
+            with_click_metrics(
+                self._serialize(response),
+                [clean.get(f"dimension_{n}") for n in (1, 2, 3)],
+            ),
+            setting("CLARITY_SERVICE", None),
         )
 
     @staticmethod
@@ -111,4 +134,9 @@ class InsightsService:
         await ingest_response(response, params)
 
 
-__all__ = ["InsightsService", "click_metrics_by_url", "with_click_metrics"]
+__all__ = [
+    "InsightsService",
+    "click_metrics_by_url",
+    "with_click_metrics",
+    "with_service",
+]

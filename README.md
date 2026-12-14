@@ -244,6 +244,7 @@ files or tokens.
 | `EUNOMIA_REMOTE_URL` | `http://eunomia-server:8000` |  |
 | `CLARITY_URL` | `https://www.clarity.ms` |  |
 | `CLARITY_TOKEN` | secret-injected |  |
+| `CLARITY_SERVICE` | name of the observed service | Optional; links the export to the service |
 | `TLS_PROFILE` | `private-ca` | AgentConfig named transport profile |
 | `TLS_PROFILE_REF` | `secret://transport/provider` | Direct runtime profile reference |
 | `TLS_PROFILES_REF` | `secret://transport/catalog` | Named runtime profile catalog |

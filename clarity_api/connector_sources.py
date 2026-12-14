@@ -11,8 +11,16 @@ SOURCES = (
     source_meta(
         tool="clarity_get_data_export",
         source_id="clarity-insights",
-        record_type="clarity-insight",
+        record_type="BehaviorInsight",
         id_field="metricName",
+        edges=[
+            {
+                "relationship": "observesService",
+                "target_field": "service",
+                "contract": "service-slo-link",
+                "role": "reference",
+            },
+        ],
         preset={
             "doc_type": "clarity-insight",
             "params": {"number_of_days": 3},

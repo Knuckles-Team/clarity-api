@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- The clarity-insights source links each metric to the service it observes through the `service-slo-link` contract (reference edge `observesService`); the optional `CLARITY_SERVICE` setting names the service (CONN-CLARITY-API-CONNECTOR-CONTENT-R004).
+
+### Changed
+- Moved to scion-sdk 0.17 (CONN-CLARITY-API-CONNECTOR-CONTENT-R003).
+
 ## [3.3.11] - 2026-12-03
 
 ### Added

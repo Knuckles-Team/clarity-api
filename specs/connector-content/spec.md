@@ -53,3 +53,32 @@ The `clarity-mcp` server serves its packaged skills, prompts and ontology to any
 |---|---|---|---|---|
 | FR-001 | `CONN-CLARITY-API-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-CLARITY-API-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+
+## Cross-connector use cases
+
+### CQ-1 Which services show friction and also have an alerting dashboard?
+
+Joins BehaviorInsight from clarity-api with Dashboard from grafana-mcp and CmdbBusinessService from servicenow-api.
+
+- Join keys: the shared service key `service:{name}` of the service-slo-link contract; the business service is the anchor and each observing record is a reference.
+- OWL: `clarity:observesService` is a sub-property of `core:observesService` with domain `BehaviorInsight` and range `core:LinkKey`; the engine derives the join over `hasLinkKey`.
+- SHACL: each BehaviorInsight has at most one observesService per service key; the key matches `service:[a-z0-9-]+`.
+- UQL: match (i:BehaviorInsight)-[:observesService]->(k:LinkKey)<-[:hasLinkKey]-(s:CmdbBusinessService), (d:Dashboard)-[:observesService]->(k) return s.name, i.metricName, d.title
+
+### CQ-2 Which business services have behavior data but no uptime monitor?
+
+Joins BehaviorInsight from clarity-api with UptimeMonitor from uptime-kuma-agent and FactSheet from leanix-agent.
+
+- Join keys: the shared service key `service:{name}`; the fact sheet name is the anchor.
+- OWL: `core:observesService` is derived over the key for both observing classes; a service with no UptimeMonitor reference is the open case.
+- SHACL: a key node has a contract and a key property, both strings, and at least one anchor.
+- UQL: match (f:FactSheet)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(i:BehaviorInsight) where not exists ((m:UptimeMonitor)-[:observesService]->(k)) return f.name
+
+### CQ-3 Which traces and sessions describe the same service?
+
+Joins ClaritySession from clarity-api with Trace from langfuse-agent and Deployment from container-manager-mcp.
+
+- Join keys: the shared service key `service:{name}`; the deployment service name is the anchor.
+- OWL: `core:observesService` links each observing record to the same key node as the deployment.
+- SHACL: the session counts are non-negative integers; a metric with no service name emits no key edge.
+- UQL: match (d:Deployment)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(t:Trace), (k)<-[:observesService]-(i:BehaviorInsight) return d.name, count(t), sum(i.totalSessionCount)

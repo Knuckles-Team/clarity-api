@@ -57,6 +57,13 @@
     rdfs:domain :BehaviorInsight ;
     rdfs:range :BehaviorDimension .
 
+:observesService a owl:ObjectProperty ;
+    rdfs:subPropertyOf core:observesService ;
+    rdfs:label "observes service" ;
+    rdfs:comment "Links a BehaviorInsight to the shared service key of the service it observes (service-slo-link, reference)." ;
+    rdfs:domain :BehaviorInsight ;
+    rdfs:range core:LinkKey .
+
 :summarizedBy a owl:ObjectProperty ;
     rdfs:label "summarized by" ;
     rdfs:comment "Links a ClaritySession snapshot to the :Document that narrates its metrics for semantic search." ;
