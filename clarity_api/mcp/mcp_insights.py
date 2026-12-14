@@ -44,7 +44,9 @@ def register_insights_tools(mcp: FastMCP):
         """
         if ctx:
             await ctx.info("Reading rage-click and dead-click metrics by URL...")
-        response = client.get_data_export(number_of_days=number_of_days, dimension_1="URL")
+        response = client.get_data_export(
+            number_of_days=number_of_days, dimension_1="URL"
+        )
         return with_click_metrics(_serialize(response), ["URL"])
 
     @mcp.tool(tags={"data-export"})
