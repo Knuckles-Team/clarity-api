@@ -1,0 +1,42 @@
+{
+  "topic": "clarity-api — operations the data-platform vocabulary needs",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "This repository is actively maintained — contributions are welcome!"
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "clarity-api serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Each is enabled unless its <DOMAIN>TOOL toggle is set false; MCP_TOOL_MODE selects the surface (condensed default · verbose 1:1 · both)."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "Meristem core dependency (medulla[full])."
+    },
+    {
+      "beat": "honesty",
+      "source": "README.md",
+      "text": "Never commit real tokens."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "Pydantic-AI A2A agent server on top."
+    },
+    {
+      "beat": "start",
+      "source": "README.md",
+      "text": "CLARITY_TOKEN) before talking to the Microsoft Clarity REST API."
+    }
+  ]
+}
