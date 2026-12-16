@@ -82,3 +82,5 @@ Joins ClaritySession from clarity-api with Trace from langfuse-agent and Deploym
 - OWL: `core:observesService` links each observing record to the same key node as the deployment.
 - SHACL: the session counts are non-negative integers; a metric with no service name emits no key edge.
 - UQL: match (d:Deployment)-[:hasLinkKey]->(k:LinkKey)<-[:observesService]-(t:Trace), (k)<-[:observesService]-(i:BehaviorInsight) return d.name, count(t), sum(i.totalSessionCount)
+
+Cross-repo ID: PIPE-PAGES-R071 (pipelines' video hosting rule — the release-asset publication of CONN-CLARITY-API-CONNECTOR-CONTENT-R006; it resolves against pipelines' main when its hosting PR merges).
