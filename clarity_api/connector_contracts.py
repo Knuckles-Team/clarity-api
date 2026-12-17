@@ -123,3 +123,9 @@ ROLES = (
     ),
     BusinessRole("data-steward", tasks=("capture-insights-to-graph",)),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "clarity_ingest_insights": "write",
+}

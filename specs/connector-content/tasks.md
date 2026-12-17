@@ -11,3 +11,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T005 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R005 Behavior analyst agent.
 - [ ] T006 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R006 Analytics data steward agent: keep Clarity behavioral analytics current in the knowledge graph.
 - [ ] T007 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R007 Clarity operator agent.
+- [ ] T008 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R008 Every hand-written tool states its effect: read, write or destructive.
