@@ -34,6 +34,20 @@ re-exports the same facade.
 **Dimension options**: `Browser`, `Device`, `Country`, `OS`, `Source`, `Medium`,
 `Campaign`, `Channel`, `URL`.
 
+## Authentication
+
+`clarity_api.auth.get_client` builds the `Api` client the MCP tools use and picks
+the credential in this order:
+
+1. **OIDC delegation.** When delegation is enabled and the caller carries a
+   verified token, the caller's token is exchanged for a Clarity access token
+   (RFC 8693 token exchange). If the exchange fails, the call fails; it does not
+   fall back to the fixed token.
+2. **Fixed token.** Otherwise the `CLARITY_TOKEN` setting is used against
+   `CLARITY_URL`.
+
+Constructing the client validates the credentials against `GET /projects`.
+
 ## MCP server (`clarity-mcp`)
 
 ```bash
