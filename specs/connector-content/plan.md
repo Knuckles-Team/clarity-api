@@ -53,6 +53,9 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 ## Production caller chain
 
 1. `CONN-CLARITY-API-CONNECTOR-CONTENT-R001`: the scion_sdk.connector entry point clarity-mcp in pyproject.toml resolves to clarity_api/__init__.py::connector (line 86), which the clarity-mcp console script (scion_sdk.cli:serve) serves; packaged content lives in clarity_api/skills, clarity_api/ontology and clarity_api/prompts (scion_sdk.prompt_providers entry point).
+2. `CONN-CLARITY-API-CONNECTOR-CONTENT-R005`: MCP `prompts/list` -> `clarity_api/prompts/clarity-behavior-analyst.json` served by the SDK from the package.
+3. `CONN-CLARITY-API-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `clarity_api/prompts/clarity-data-steward.json` served by the SDK from the package.
+4. `CONN-CLARITY-API-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `clarity_api/prompts/clarity-operator.json` served by the SDK from the package.
 
 ## Cross-repo seams
 

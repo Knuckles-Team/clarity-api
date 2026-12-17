@@ -8,3 +8,6 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [x] T002 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R002 Declare access contracts for the competency reads of clarity-api.
 - [x] T003 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R003 Run on the scion-sdk the connector declares: bind the installed-version test.
 - [x] T004 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R004 Emit the service-slo-link reference edge: declare it, name the service on each metric, declare the property, and bind the tests.
+- [ ] T005 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R005 Behavior analyst agent.
+- [ ] T006 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R006 Analytics data steward agent: keep Clarity behavioral analytics current in the knowledge graph.
+- [ ] T007 [US1] CONN-CLARITY-API-CONNECTOR-CONTENT-R007 Clarity operator agent.

@@ -36,11 +36,17 @@ The `clarity-mcp` server serves its packaged skills, prompts and ontology to any
 
 - **FR-001**: Default content. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R001`.
 - **FR-002**: Declare access contracts for the competency reads of clarity-api. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R002`.
+- **FR-003**: Behavior analyst agent. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R005`.
+- **FR-004**: Analytics data steward agent: keep Clarity behavioral analytics current in the knowledge graph. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R006`.
+- **FR-005**: Clarity operator agent. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R007`.
 
 ## Success Criteria
 
 - **SC-001**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R001`.
 - **SC-002**: Declare access contracts for the competency reads of clarity-api. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R002`.
+- **SC-003**: The prompt `clarity-behavior-analyst` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R005`.
+- **SC-004**: The prompt `clarity-data-steward` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R006`.
+- **SC-005**: The prompt `clarity-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-CLARITY-API-CONNECTOR-CONTENT-R007`.
 
 ## Assumptions
 
@@ -53,6 +59,9 @@ The `clarity-mcp` server serves its packaged skills, prompts and ontology to any
 |---|---|---|---|---|
 | FR-001 | `CONN-CLARITY-API-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-001 | [test-spec.md](test-spec.md) |
 | FR-002 | `CONN-CLARITY-API-CONNECTOR-CONTENT-R002` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-003 | `CONN-CLARITY-API-CONNECTOR-CONTENT-R005` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-004 | `CONN-CLARITY-API-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-CLARITY-API-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
 
 ## Cross-connector use cases
 
