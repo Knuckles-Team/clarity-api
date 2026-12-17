@@ -1,4 +1,4 @@
-"""Every hand-written tool states its effect (CONN-CLARITY-API-CONNECTOR-CONTENT-R008)."""
+"""Every hand-written tool states its effect (CONN-CLARITY-API-CONNECTOR-CONTENT-R009)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import sys
 import pytest
 from scion_sdk.mcp.declared_effects import declared_effects
 
-pytestmark = pytest.mark.spec("CONN-CLARITY-API-CONNECTOR-CONTENT-R008")
+pytestmark = pytest.mark.spec("CONN-CLARITY-API-CONNECTOR-CONTENT-R009")
 
 PACKAGE = "clarity_api"
 
