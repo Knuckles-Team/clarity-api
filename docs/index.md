@@ -1,16 +1,23 @@
-# clarity-api
+# Microsoft Clarity
 
-Microsoft Clarity **API + MCP Server + A2A Agent** for the Arbora ecosystem —
-a typed, action-routed connector for the Clarity Data Export API.
+Connects to Microsoft Clarity: request data exports, read click metrics for a page URL, and send insights back.
 
-!!! info "Official documentation"
-    This site is the canonical reference for `clarity-api`, maintained alongside every
-    release.
+**Ask your agent**
 
-[![PyPI](https://img.shields.io/pypi/v/clarity-api)](https://pypi.org/project/clarity-api/)
-![MCP Server](https://badge.mcpx.dev?type=server 'MCP Server')
-[![License](https://img.shields.io/pypi/l/clarity-api)](https://github.com/Knuckles-Team/clarity-api/blob/main/LICENSE)
-[![GitHub](https://img.shields.io/badge/source-GitHub-181717?logo=github)](https://github.com/Knuckles-Team/clarity-api)
+- How many clicks did the pricing page get last week?
+- Which pages had the most clicks this month?
+- Is the data export ready to download yet?
+
+**Use it through Arbora.** Connect your assistant once with `arbora plugin install --harness <your harness>`,
+then ask in plain words, or look for its tools with `find(intent="Microsoft Clarity tools")`. [How to use Arbora](/use/).
+
+**Install it on its own**
+
+```
+pip install clarity-api
+```
+
+**What needs your approval.** Anything that changes data asks first, for example `clarity_ingest_insights`.
 
 ## Overview
 

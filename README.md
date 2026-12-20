@@ -1,4 +1,7 @@
 # Microsoft Clarity API
+
+[![Pages](https://img.shields.io/badge/pages-knuckles--team.github.io/clarity--api-blue)](https://knuckles-team.github.io/clarity-api/) [![Canopy](https://img.shields.io/badge/canopy-clarity--api-green)](https://knuckles-team.github.io/architecture/#repo=clarity-api) [![Org](https://img.shields.io/badge/org-knuckles--team-lightgrey)](https://knuckles-team.github.io/)
+
 ## MCP
 
 ![PyPI - Version](https://img.shields.io/pypi/v/clarity-api)
